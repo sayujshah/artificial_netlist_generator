@@ -90,6 +90,14 @@ Adjust the default range for the randomization within the script and set any env
     # Example:
     ./scripts/generate_parallel_netlists.sh 500 2000
 
+You can override default paths without editing the script:
+
+    export OPENROAD_BIN=./build/src/openroad
+    export TECH_LEF=./test/nangate45/tech_lef/NangateOpenCellLibrary_revised.lef
+    export CELL_LIST=./test/nangate45/onlyUseCell.list
+
+    ./scripts/generate_parallel_netlists.sh 1000 5000
+
 Make sure to first ensure the script is executable by running the following:
 
     chmod +x scripts/generate_parallel_netlists.sh
