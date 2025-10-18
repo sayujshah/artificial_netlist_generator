@@ -76,6 +76,23 @@ ANG can be used to perform (a) data augmentation by modifying topolgical paramet
     artnetgen_write_verilog -out_file <verilog path>
     artnetgen_write_sdc -out_file <sdc path>
 
+## Generate Netlists Script
+
+The generate_netlists.sh script automates the generation of a large number of random Verilog netlists using ANG in parallel. It randomizes key parameters (e.g., number of instances, combinational ratio, average net degree) and launches multiple jobs simultaneously.
+
+Adjust the default range for the randomization within the script and set any environment vairables, if needed. The script runs out-the-box by running the following:
+
+    # ./scripts/generate_parallel_netlists.sh [START_INDEX] [NUM_CIRCUITS]
+    
+    # START_INDEX - (optional) starting circuit index (default: 1)
+    # NUM_CIRCUITS - (optional) number of circuits to generate (default: 100)
+    
+    # Example:
+    ./scripts/generate_parallel_netlists.sh 500 2000
+
+Make sure to first ensure the script is executable by running the following:
+
+    chmod +x scripts/generate_parallel_netlists.sh
 
 ## How to build
 
